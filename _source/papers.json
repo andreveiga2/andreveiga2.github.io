@@ -12,7 +12,7 @@
       "media": [
         {"label": "Forbes", "url": "https://www.forbes.com/sites/imperialinsights/2024/07/19/unequal-access-to-information-is-the-hidden-barrier-to-free-healthcare/"}
       ],
-      "abstract": ""
+      "abstract": "Do different patient choices reflect what they value or what they know? We study this question using variation created by rounded star ratings for GP practices, which changes the information about providers that patients can publicly observe. Differences in the demand response to these ratings indicate that some groups—notably high-income patients—are better informed about provider quality. We develop an empirical demand model that allows both information and preferences to vary across patients and find that heterogeneity in choice overwhelmingly reflects differences in information. Standard full-information demand models underestimate the gains from improving providers by more than 50%, and fail to capture the incidence of those gains. Low-income and other low-information groups benefit substantially from such improvements even when their observed demand for highly-rated GPs is weak."
     },
     {
       "id": "optimal_privacy",
@@ -28,7 +28,7 @@
       "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6907880",
       "ssrn_id": "6907880",
       "coauthors": ["Niklas Häusle", "Daniel Quigley", "Casey Rothschild", "Yanwei Sun"],
-      "abstract": ""
+      "abstract": "We consider optimal information design in finite-type quasilinear monopoly screening markets. We show that the planner’s many-type problem admits a simple upper bound constructed from two-type markets. When there are sufficiently many of the highest willingness-to-pay types, the bound is attained via segmentation into two-type submarkets, each containing a mass of the highest types and of at most one other type. We apply our results to canonical screening markets with common (e.g., insurance) and private (Mussa-Rosen) values. For insurance, every Pareto optimal segmentation has a striking feature: only one non-zero deductible level is offered and purchased."
     },
     {
       "id": "measuring_consideration",
@@ -36,7 +36,7 @@
       "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7460618",
       "ssrn_id": "7460618",
       "coauthors": ["Collin Raymond", "Ian Krajbich", "Savitar Sundaresan", "Irfan Khan"],
-      "abstract": ""
+      "abstract": "Randomness in choice can be attributed to many potential mechanisms, including shocks to utility and attention. In a gaze-contingent lottery experiment, we observe attention and choice jointly and provide reduced-form facts that discriminate between these mechanisms. We measure choice reversals and first-order stochastic dominance violations, as well as two margins of attention-extensive (whether an option is seen) and intensive (how long it is examined). Choice 'randomness' is a nearly deterministic function of attention: from the gaze record alone we predict the chosen option in 93% of within-person choice reversals (against a benchmark of 50%), and classify dominated from dominating choices in 95% of repetitions (against a benchmark of 85%). We further show that the extensive margin of attention accounts for well under half of each behavior; behaviors around choice reversals (but not around dominance violations) change at certain gaze thresholds (0.3 seconds, and 0.5 seconds); and attention does not reliably screen out dominated options Moreover, the relationships between attention and both reversals and dominance violations change depending on menu size, but controlling for extensive attention eliminates menu-size effects in reversals while only slightly attenuating them for FOSD violations."
     }
   ],
 
@@ -53,7 +53,7 @@
         {"label": "SSRN", "url": "http://dx.doi.org/10.2139/ssrn.4029945"},
         {"label": "Code", "url": "code_2024_AEJMicro.zip"}
       ],
-      "abstract": ""
+      "abstract": "We model competitive insurance markets with continuous cost-types. A regulator sets minimum and maximum coverage levels and a fee for nonbuyers. Equilibrium is unique if the type distribution is log-concave. Increasing the nonpurchase fee increases welfare if the density of types is decreasing. The optimal level of the minimum coverage is positive, is below full insurance, and induces some pooling at the minimum coverage contract. The optimal level of the maximum coverage is full insurance, even in an extension that allows for ex post moral hazard. (JEL D82, D86, G22, G28)"
     },
     {
       "id": "jmr_2024_attention_spillovers",
@@ -67,7 +67,7 @@
         {"label": "Faculti", "url": "https://faculti.net/attention-recall-and-purchase/"},
         {"label": "Vox EU", "url": "https://cepr.org/voxeu/columns/advertiser-block-lists-threat-media-integrity"}
       ],
-      "abstract": ""
+      "abstract": "The authors investigate the impact of online news content on the effectiveness of display advertising. In a randomized online experiment, participants read news articles randomly paired with brand advertisements. Leveraging nonintrusive eye-tracking technology, the authors measure individual attention to both articles and ads. The authors then measure ad recall, and participants choose between cash and brand-specific vouchers. Heightened attention to articles results in “spillover” attention to ads on the same page, which, in turn, increases both brand recall and purchase probability. The authors also consider the effect of news content type, differentiating between “hard” and “soft” news. They find that advertising next to hard news is at least as effective as advertising next to soft news. This provides evidence against the blunt implementation of “block lists” for sensitive news topics by advertisers. The authors discuss the implications of attention spillovers for firms contemplating investments in engaging news content within the digital advertising landscape."
     },
     {
       "id": "restat_2023_price_discrimination",
@@ -81,7 +81,7 @@
       "links": [
         {"label": "Code", "url": "code_2023_REStat.zip"}
       ],
-      "abstract": ""
+      "abstract": "Should insurance prices vary with age? I consider competitive markets for lemons where a signal (e.g., age) partitions consumers (e.g., young and old). I study the continuum of policies from zero price discrimination (zero PD, equal prices) to full PD (no restrictions). Restricting PD can increase welfare if high-cost markets exhibit greater adverse selection, or when the high-cost market “unravels.” I characterize optimal PD and show how it is affected by changes in cost. In a calibration, optimal PD increases welfare by about $30/person-year. I extend the model to arbitrary signal structures, behavioral consumers, a monopolized industry, and multiproduct firms."
     },
     {
       "id": "rand_2022_stay_or_go",
@@ -96,7 +96,7 @@
         {"label": "Faculti", "url": "https://faculti.net/should-i-stay-or-should-i-go-migrating-away-from-an-incumbent-platform/"},
         {"label": "Promarket", "url": "https://www.promarket.org/2023/02/16/user-hesitancy-increases-online-platforms-incumbency-advantage/"}
       ],
-      "abstract": ""
+      "abstract": "We study incumbency advantage in markets with positive consumption externalities. Users of an incumbent platform receive stochastic opportunities to migrate to an entrant and can either accept them or wait for a future opportunity. In some circumstances, users have incentives to delay migration until others have migrated. If they all do so, no migration takes place, even when migration would have been Pareto‐superior. We use our framework to identify environments where incumbency advantage is larger. A key result is that having more migration opportunities actually increases incumbency advantage."
     },
     {
       "id": "jet_2021_unbounded_types",
@@ -147,7 +147,7 @@
       "coauthors": [],
       "journal": "International Journal of Industrial Organization",
       "year": 2018,
-      "abstract": ""
+      "abstract": "I consider a monopolist in an industry with positive network externalities. The firm can screen heterogeneous consumers by offering multiple products. Screening captures a greater share of consumer surplus but also segregates consumers into multiple products, thereby lowering the total network surplus. Thus, screening is socially inefficient. I show screening is never profit maximizing: the monopolist offers a single product, but at an excessive price. Thus, excessive consumer segregation is unlikely to occur in industries such as online multiplayer games, financial exchanges and messaging software."
     },
     {
       "id": "aej_2017_pricing_institutions",
@@ -160,7 +160,7 @@
       "links": [
         {"label": "Code", "url": "code_2017_AEJ.zip"}
       ],
-      "abstract": ""
+      "abstract": "To mitigate adverse selection in insurance markets, individuals are often mandated to buy at least a baseline plan, but may choose to opt into a premium plan. In some markets, such as US health exchanges, each plan is responsible for the full expenses of those who buy it (“total pricing”). In other markets, such as the privately supplied “Medigap” top-ups to traditional government-provided Medicare, premium providers are only responsible for the incremental expenses they top up (“incremental pricing”). For parameter values calibrated to health exchanges, the shift from total to incremental pricing reduces the welfare loss from adverse selection by an order of magnitude. (JEL D82, G22, H51, I13, I18)"
     },
     {
       "id": "aerpp_2017_platform_design",
@@ -170,7 +170,7 @@
       "coauthors": ["Alexander White", "E. Glen Weyl"],
       "journal": "American Economic Review: Papers and Proceedings",
       "year": 2017,
-      "abstract": ""
+      "abstract": "Successful platforms attract not just many users, but also those of the right kind. 'The right kind of user' is one who can either be directly monetized or who differentially attracts other valuable users. Bonacich centrality on the network of user sorting with direct value of monetization captures this feedback loop and thus characterizes the value of user characteristics. We use this value to determine optimal steady-state platform design and reliable means for platforms to reach such a steady state. We apply these results respectively to explain the dynamic growth strategy of social networks and urban development policies of cities."
     },
     {
       "id": "qje_2016_product_design",
@@ -183,7 +183,7 @@
       "links": [
         {"label": "Code", "url": "code_2016_QJE.zip"}
       ],
-      "abstract": ""
+      "abstract": "In selection markets, where the cost of serving consumers is heterogeneous and noncontractible, nonprice product features allow a firm to sort profitable from unprofitable consumers. An example of this “sorting by quality” is the use of down payments to dissuade borrowers who are unlikely to repay. We study a model in which consumers have multidimensional types and a firm offers a single product of endogenous quality, as in Spence (1975) . These two ingredients generate a novel sorting incentive in a firm’s first-order condition for quality, which is a simple ratio. The denominator is marginal consumer surplus, a measure of market power. The numerator is the covariance, among marginal consumers, between marginal willingness to pay for quality and cost to the firm. We provide conditions under which this term is signed and contrast the sorting incentives of a profit-maximizer and a social planner. We then use this characterization to quantify the importance of sorting empirically in subprime auto lending, analytically sign its impact in a model of add-on pricing, and calibrate optimal competition policy in health insurance markets."
     }
   ],
 

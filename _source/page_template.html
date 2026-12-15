@@ -1,111 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Andre Veiga, Associate Professor of Economics at Imperial College Business School. Research on the industrial organisation of healthcare, insurance and digital markets.">
 <title>Andre Veiga | Economics | Imperial College Business School</title>
+<script>document.documentElement.className = "js";</script>
 <style>
+  :root {
+    --bg: #ffffff;
+    --text: #33363d;
+    --strong: #14161a;
+    --muted: #6d717b;
+    --accent: #1a5276;
+    --rule: #e4e6ea;
+    --panel: #f5f6f8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151a2b;
+      --text: #b9bdc9;
+      --strong: #eceef3;
+      --muted: #8d92a3;
+      --accent: #86b4e0;
+      --rule: #2a3049;
+      --panel: #1c2237;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    color: #222;
-    max-width: 800px;
-    margin: 40px auto;
-    padding: 0 20px;
-    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 780px;
+    padding: 0 22px 64px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
   }
-  h1 {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 4px;
-    text-align: center;
-  }
-  h2 {
-    font-size: 18px;
-    font-weight: 700;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 4px;
-    margin-top: 36px;
-  }
-  .subtitle {
-    font-size: 15px;
-    color: #555;
-    margin-top: 0;
-    margin-bottom: 24px;
-    text-align: center;
-  }
-  a {
-    color: #1a5276;
-    text-decoration: none;
-  }
-  a:hover {
-    text-decoration: underline;
-  }
-  p {
-    margin: 10px 0 18px 0;
-  }
-  .intro {
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Top line: name and menu */
+  .top {
     display: flex;
-    align-items: center;
-    gap: 20px;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 30px 0 26px;
   }
+  .top h1 { margin: 0; font-size: 21px; font-weight: 700; color: var(--strong); letter-spacing: -0.01em; }
+  .menu { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .menu a { color: var(--muted); margin-left: 14px; }
+  .menu a:hover { color: var(--strong); text-decoration: none; }
+
+  /* Photo and introduction */
+  .intro { display: flex; align-items: center; gap: 26px; }
   .intro img {
-    width: 280px;
-    height: auto;
-    flex-shrink: 0;
+    width: 148px; height: 148px; flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover; object-position: 50% 18%;
   }
-  /* Phones: photo above the text, smaller margins */
+  .intro .role { margin: 0; font-weight: 650; color: var(--strong); }
+  .intro .place { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+  .intro .bio { margin: 0 0 10px; }
+  .intro .contact { margin: 0; color: var(--muted); font-size: 14px; }
+  .buttons { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .buttons a {
+    font-size: 13.5px; font-weight: 600; color: var(--strong);
+    border: 1px solid var(--rule); border-radius: 6px; padding: 4px 11px;
+  }
+  .buttons a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  /* Section headings with a short rule underneath */
+  h2 { margin: 46px 0 18px; font-size: 20px; font-weight: 650; color: var(--strong); letter-spacing: -0.01em; }
+  h2::after { content: ""; display: block; width: 34px; height: 3px; margin-top: 9px; background: var(--accent); border-radius: 2px; }
+
+  /* One paper */
+  .paper { margin: 0 0 17px; }
+  .p-title a { color: var(--strong); font-weight: 650; }
+  .p-title a:hover { color: var(--accent); text-decoration: none; }
+  .with { display: block; color: var(--muted); font-size: 14.5px; }
+  .p-venue { color: var(--muted); font-size: 14.5px; }
+  .p-venue em { color: var(--text); }
+  .dot { margin: 0 6px; opacity: 0.6; }
+  .p-links { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 1px; font-size: 13.5px; }
+  .toggle {
+    background: none; border: 0; padding: 0; margin: 0;
+    font: inherit; color: var(--accent); cursor: pointer;
+  }
+  .toggle:hover { text-decoration: underline; }
+  .toggle::after { content: " \25BE"; }
+  .toggle[aria-expanded="true"]::after { content: " \25B4"; }
+  .more {
+    margin: 8px 0 4px; padding: 10px 14px;
+    background: var(--panel); border-left: 3px solid var(--accent); border-radius: 0 5px 5px 0;
+    font-size: 14.5px; line-height: 1.6;
+  }
+  .js .more { display: none; }
+  .js .more.open { display: block; }
+  .no-js .toggle { display: none; }
+
+  /* Simple lists: non-academic writing and teaching */
+  .list p { margin: 0 0 7px; }
+  .list .small { color: var(--muted); font-size: 14.5px; }
+
+  footer { margin-top: 54px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+
+  /* Phones */
   @media (max-width: 600px) {
-    body {
-      margin: 24px auto;
-      padding: 0 16px;
-    }
-    .intro {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .intro img {
-      width: 100%;
-      max-width: 280px;
-      align-self: center;
-    }
+    body { padding: 0 18px 48px; }
+    .top { padding: 22px 0 20px; }
+    .intro { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .intro img { width: 124px; height: 124px; }
+    h2 { margin-top: 38px; }
   }
 </style>
 </head>
 <body>
 
-<h1>Andre Veiga</h1>
-<p class="subtitle">Department of Economics and Public Policy | Imperial College Business School</p>
+<header class="top">
+  <h1>Andre Veiga</h1>
+  <nav class="menu">
+    <a href="#research">Research</a>
+    <a href="#teaching">Teaching</a>
+    <a href="Veiga_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+  </nav>
+</header>
 
 <div class="intro">
   <img src="website_photo.jpg" alt="Andre Veiga">
-
   <div>
-    <strong>Associate Professor of Economics</strong> <br/>
-    I study the Industrial Organisation of healthcare, insurance and digital markets. I use theory and data to understand how individuals and firms operate in these markets, and how best to regulate them.
-    <br/><br/>
-    <strong>Contact:</strong> <br/>
-    Imperial College Business School <br/>
-    South Kensington Campus, London SW7 2AZ, UK <br/>
-    Email: a.veiga@imperial.ac.uk <br/>
-
-    <br/>
-
-    <a href="Veiga_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
-    <br/>
-    <a href="https://scholar.google.com/citations?user=C-gmx8QAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-    <br/>
-    <a href="https://www.imperial.ac.uk/people/a.veiga" target="_blank" rel="noopener noreferrer">Imperial College Page</a>
-
+    <p class="role">Associate Professor of Economics</p>
+    <p class="place">Department of Economics and Public Policy, Imperial College Business School</p>
+    <p class="bio">I study the Industrial Organisation of healthcare, insurance and digital markets. I use theory and data to understand how individuals and firms operate in these markets, and how best to regulate them.</p>
+    <p class="contact">South Kensington Campus, London SW7 2AZ, UK<span class="dot">·</span>a.veiga@imperial.ac.uk</p>
+    <p class="buttons">
+      <a href="Veiga_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+      <a href="https://scholar.google.com/citations?user=C-gmx8QAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      <a href="https://www.imperial.ac.uk/people/a.veiga" target="_blank" rel="noopener noreferrer">Imperial College Page</a>
+    </p>
   </div>
-
-
-
-
 </div>
 
-
-
-<h2>Working Papers</h2>
+<h2 id="research">Working Papers</h2>
 
 {{working_papers}}
 
@@ -119,19 +158,32 @@
 
 <h2>Non-Academic Publications</h2>
 
+<div class="list">
 {{non_academic}}
+</div>
 
-<h2>Teaching</h2>
+<h2 id="teaching">Teaching</h2>
 
-<p>
-Digital Economics (Imperial, MSc ESB) - <a href="https://forms.gle/bZjx2Ah5x1hkhTpbA" target="_blank" rel="noopener noreferrer">Student Feedback</a> <br/>
-Business Economics (Imperial, MSc ESB) - <a href="https://forms.gle/NDGkdQBCqPjGWMGn6" target="_blank" rel="noopener noreferrer">Student Feedback</a> <br/>
-Business Economics (Imperial, BPES) <br/>
-Microeconomic Theory (Imperial, PhD) <br/>
-Quantitative Economics, Economics of Industry, Core Micro (Oxford, undergraduate) <br/>
-<a href="teaching_selection.zip" target="_blank" rel="noopener noreferrer">Selection Markets</a> (Oxford, PhD) <br/>
-<a href="teaching_networks.zip" target="_blank" rel="noopener noreferrer">Network Markets</a> (Oxford, PhD)
-</p>
+<div class="list">
+<p>Digital Economics <span class="small">Imperial, MSc ESB<span class="dot">·</span><a href="https://forms.gle/bZjx2Ah5x1hkhTpbA" target="_blank" rel="noopener noreferrer">Student Feedback</a></span></p>
+<p>Business Economics <span class="small">Imperial, MSc ESB<span class="dot">·</span><a href="https://forms.gle/NDGkdQBCqPjGWMGn6" target="_blank" rel="noopener noreferrer">Student Feedback</a></span></p>
+<p>Business Economics <span class="small">Imperial, BPES</span></p>
+<p>Microeconomic Theory <span class="small">Imperial, PhD</span></p>
+<p>Quantitative Economics, Economics of Industry, Core Micro <span class="small">Oxford, undergraduate</span></p>
+<p><a href="teaching_selection.zip" target="_blank" rel="noopener noreferrer">Selection Markets</a> <span class="small">Oxford, PhD</span></p>
+<p><a href="teaching_networks.zip" target="_blank" rel="noopener noreferrer">Network Markets</a> <span class="small">Oxford, PhD</span></p>
+</div>
+
+<script>
+  // Open and close the "Abstract" and "Media" panels under each paper.
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest(".toggle");
+    if (!button) return;
+    var panel = document.getElementById(button.getAttribute("aria-controls"));
+    var open = panel.classList.toggle("open");
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+</script>
 
 </body>
 </html>

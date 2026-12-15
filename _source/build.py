@@ -46,24 +46,38 @@ def join_names(names):
     return ", ".join(names[:-1]) + " and " + names[-1]
 
 
+def toggle(label, panel_id):
+    return '<button type="button" class="toggle" aria-expanded="false" aria-controls="{}">{}</button>'.format(panel_id, label)
+
+
 def paper_html(p):
-    """One paper: title line, then status, award, links and media lines."""
-    first = link(p["title"], p["url"])
+    """One paper: title and co-authors, then journal line, then small links and the panels they open."""
+    title = '<div class="p-title">{}'.format(link(p["title"], p["url"]))
     if p.get("coauthors"):
-        first += ", with " + join_names(p["coauthors"])
+        title += ' <span class="with">with {}</span>'.format(join_names(p["coauthors"]))
+    title += "</div>"
+    venue = []
     if p.get("journal"):
-        first += ", <strong>{}</strong>, {}".format(esc(p["journal"]), p["year"])
-    lines = [first]
+        venue.append("<em>{}</em>, {}".format(esc(p["journal"]), p["year"]))
     if p.get("status"):
-        s = p["status"]
-        lines.append("{} <strong>{}</strong>".format(esc(s["text"]), esc(s["journal"])))
+        venue.append("{} <em>{}</em>".format(esc(p["status"]["text"]), esc(p["status"]["journal"])))
     if p.get("award"):
-        lines.append(esc(p["award"]))
-    if p.get("links"):
-        lines.append(" | ".join(link(x["label"], x["url"]) for x in p["links"]))
+        venue.append(esc(p["award"]))
+    small, panels = [], []
+    if p.get("abstract"):
+        small.append(toggle("Abstract", "abs-" + p["id"]))
+        panels.append('<div class="more" id="abs-{}">{}</div>'.format(p["id"], esc(p["abstract"])))
+    small += [link(x["label"], x["url"]) for x in p.get("links", [])]
     if p.get("media"):
-        lines.append("Media: " + " | ".join(link(x["label"], x["url"]) for x in p["media"]))
-    return "<p>\n" + "\n<br/>\n".join(lines) + "\n</p>"
+        small.append(toggle("Media", "media-" + p["id"]))
+        media = '<span class="dot">\u00b7</span>'.join(link(x["label"], x["url"]) for x in p["media"])
+        panels.append('<div class="more" id="media-{}">{}</div>'.format(p["id"], media))
+    parts = [title]
+    if venue:
+        parts.append('<div class="p-venue">{}</div>'.format('<span class="dot">\u00b7</span>'.join(venue)))
+    if small:
+        parts.append('<div class="p-links">{}</div>'.format("\n".join(small)))
+    return '<div class="paper">\n' + "\n".join(parts + panels) + "\n</div>"
 
 
 def papers_html(papers):
@@ -71,8 +85,7 @@ def papers_html(papers):
 
 
 def non_academic_html(items):
-    lines = ["{}, {}, {}".format(link(x["title"], x["url"]), esc(x["outlet"]), x["year"]) for x in items]
-    return "<p>\n" + "\n<br/>\n".join(lines) + "\n</p>"
+    return "\n".join('<p>{} <span class="small">{}, {}</span></p>'.format(link(x["title"], x["url"]), esc(x["outlet"]), x["year"]) for x in items)
 
 
 def check_local_files(page):

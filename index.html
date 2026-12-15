@@ -1,232 +1,304 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <!-- Built by _source/build.py from _source/papers.json and _source/page_template.html. Do not edit by hand. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Andre Veiga, Associate Professor of Economics at Imperial College Business School. Research on the industrial organisation of healthcare, insurance and digital markets.">
 <title>Andre Veiga | Economics | Imperial College Business School</title>
+<script>document.documentElement.className = "js";</script>
 <style>
+  :root {
+    --bg: #ffffff;
+    --text: #33363d;
+    --strong: #14161a;
+    --muted: #6d717b;
+    --accent: #1a5276;
+    --rule: #e4e6ea;
+    --panel: #f5f6f8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151a2b;
+      --text: #b9bdc9;
+      --strong: #eceef3;
+      --muted: #8d92a3;
+      --accent: #86b4e0;
+      --rule: #2a3049;
+      --panel: #1c2237;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    color: #222;
-    max-width: 800px;
-    margin: 40px auto;
-    padding: 0 20px;
-    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 780px;
+    padding: 0 22px 64px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
   }
-  h1 {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 4px;
-    text-align: center;
-  }
-  h2 {
-    font-size: 18px;
-    font-weight: 700;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 4px;
-    margin-top: 36px;
-  }
-  .subtitle {
-    font-size: 15px;
-    color: #555;
-    margin-top: 0;
-    margin-bottom: 24px;
-    text-align: center;
-  }
-  a {
-    color: #1a5276;
-    text-decoration: none;
-  }
-  a:hover {
-    text-decoration: underline;
-  }
-  p {
-    margin: 10px 0 18px 0;
-  }
-  .intro {
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Top line: name and menu */
+  .top {
     display: flex;
-    align-items: center;
-    gap: 20px;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 30px 0 26px;
   }
+  .top h1 { margin: 0; font-size: 21px; font-weight: 700; color: var(--strong); letter-spacing: -0.01em; }
+  .menu { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .menu a { color: var(--muted); margin-left: 14px; }
+  .menu a:hover { color: var(--strong); text-decoration: none; }
+
+  /* Photo and introduction */
+  .intro { display: flex; align-items: center; gap: 26px; }
   .intro img {
-    width: 280px;
-    height: auto;
-    flex-shrink: 0;
+    width: 148px; height: 148px; flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover; object-position: 50% 18%;
   }
-  /* Phones: photo above the text, smaller margins */
+  .intro .role { margin: 0; font-weight: 650; color: var(--strong); }
+  .intro .place { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+  .intro .bio { margin: 0 0 10px; }
+  .intro .contact { margin: 0; color: var(--muted); font-size: 14px; }
+  .buttons { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .buttons a {
+    font-size: 13.5px; font-weight: 600; color: var(--strong);
+    border: 1px solid var(--rule); border-radius: 6px; padding: 4px 11px;
+  }
+  .buttons a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  /* Section headings with a short rule underneath */
+  h2 { margin: 46px 0 18px; font-size: 20px; font-weight: 650; color: var(--strong); letter-spacing: -0.01em; }
+  h2::after { content: ""; display: block; width: 34px; height: 3px; margin-top: 9px; background: var(--accent); border-radius: 2px; }
+
+  /* One paper */
+  .paper { margin: 0 0 17px; }
+  .p-title a { color: var(--strong); font-weight: 650; }
+  .p-title a:hover { color: var(--accent); text-decoration: none; }
+  .with { display: block; color: var(--muted); font-size: 14.5px; }
+  .p-venue { color: var(--muted); font-size: 14.5px; }
+  .p-venue em { color: var(--text); }
+  .dot { margin: 0 6px; opacity: 0.6; }
+  .p-links { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 1px; font-size: 13.5px; }
+  .toggle {
+    background: none; border: 0; padding: 0; margin: 0;
+    font: inherit; color: var(--accent); cursor: pointer;
+  }
+  .toggle:hover { text-decoration: underline; }
+  .toggle::after { content: " \25BE"; }
+  .toggle[aria-expanded="true"]::after { content: " \25B4"; }
+  .more {
+    margin: 8px 0 4px; padding: 10px 14px;
+    background: var(--panel); border-left: 3px solid var(--accent); border-radius: 0 5px 5px 0;
+    font-size: 14.5px; line-height: 1.6;
+  }
+  .js .more { display: none; }
+  .js .more.open { display: block; }
+  .no-js .toggle { display: none; }
+
+  /* Simple lists: non-academic writing and teaching */
+  .list p { margin: 0 0 7px; }
+  .list .small { color: var(--muted); font-size: 14.5px; }
+
+  footer { margin-top: 54px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+
+  /* Phones */
   @media (max-width: 600px) {
-    body {
-      margin: 24px auto;
-      padding: 0 16px;
-    }
-    .intro {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .intro img {
-      width: 100%;
-      max-width: 280px;
-      align-self: center;
-    }
+    body { padding: 0 18px 48px; }
+    .top { padding: 22px 0 20px; }
+    .intro { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .intro img { width: 124px; height: 124px; }
+    h2 { margin-top: 38px; }
   }
 </style>
 </head>
 <body>
 
-<h1>Andre Veiga</h1>
-<p class="subtitle">Department of Economics and Public Policy | Imperial College Business School</p>
+<header class="top">
+  <h1>Andre Veiga</h1>
+  <nav class="menu">
+    <a href="#research">Research</a>
+    <a href="#teaching">Teaching</a>
+    <a href="Veiga_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+  </nav>
+</header>
 
 <div class="intro">
   <img src="website_photo.jpg" alt="Andre Veiga">
-
   <div>
-    <strong>Associate Professor of Economics</strong> <br/>
-    I study the Industrial Organisation of healthcare, insurance and digital markets. I use theory and data to understand how individuals and firms operate in these markets, and how best to regulate them.
-    <br/><br/>
-    <strong>Contact:</strong> <br/>
-    Imperial College Business School <br/>
-    South Kensington Campus, London SW7 2AZ, UK <br/>
-    Email: a.veiga@imperial.ac.uk <br/>
-
-    <br/>
-
-    <a href="Veiga_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
-    <br/>
-    <a href="https://scholar.google.com/citations?user=C-gmx8QAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-    <br/>
-    <a href="https://www.imperial.ac.uk/people/a.veiga" target="_blank" rel="noopener noreferrer">Imperial College Page</a>
-
+    <p class="role">Associate Professor of Economics</p>
+    <p class="place">Department of Economics and Public Policy, Imperial College Business School</p>
+    <p class="bio">I study the Industrial Organisation of healthcare, insurance and digital markets. I use theory and data to understand how individuals and firms operate in these markets, and how best to regulate them.</p>
+    <p class="contact">South Kensington Campus, London SW7 2AZ, UK<span class="dot">·</span>a.veiga@imperial.ac.uk</p>
+    <p class="buttons">
+      <a href="Veiga_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+      <a href="https://scholar.google.com/citations?user=C-gmx8QAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      <a href="https://www.imperial.ac.uk/people/a.veiga" target="_blank" rel="noopener noreferrer">Imperial College Page</a>
+    </p>
   </div>
-
-
-
-
 </div>
 
+<h2 id="research">Working Papers</h2>
 
+<div class="paper">
+<div class="p-title"><a href="https://ssrn.com/abstract=4393373" target="_blank" rel="noopener noreferrer">Information Heterogeneity and the Demand for Healthcare: Evidence from GPs in England</a> <span class="with">with Zach Brown, Chris Hansman and Jordan Keener</span></div>
+<div class="p-venue">Reject &amp; Resubmit at <em>American Economic Review</em></div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="abs-gp_information">Abstract</button>
+<button type="button" class="toggle" aria-expanded="false" aria-controls="media-gp_information">Media</button></div>
+<div class="more" id="abs-gp_information">Do different patient choices reflect what they value or what they know? We study this question using variation created by rounded star ratings for GP practices, which changes the information about providers that patients can publicly observe. Differences in the demand response to these ratings indicate that some groups—notably high-income patients—are better informed about provider quality. We develop an empirical demand model that allows both information and preferences to vary across patients and find that heterogeneity in choice overwhelmingly reflects differences in information. Standard full-information demand models underestimate the gains from improving providers by more than 50%, and fail to capture the incidence of those gains. Low-income and other low-information groups benefit substantially from such improvements even when their observed demand for highly-rated GPs is weak.</div>
+<div class="more" id="media-gp_information"><a href="https://www.forbes.com/sites/imperialinsights/2024/07/19/unequal-access-to-information-is-the-hidden-barrier-to-free-healthcare/" target="_blank" rel="noopener noreferrer">Forbes</a></div>
+</div>
 
-<h2>Working Papers</h2>
+<div class="paper">
+<div class="p-title"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5863302" target="_blank" rel="noopener noreferrer">Optimal Privacy with Coarse Labels in Screening Markets</a> <span class="with">with Niklas Häusle, Daniel Quigley, Casey Rothschild and Yanwei Sun</span></div>
+</div>
 
-<p>
-<a href="https://ssrn.com/abstract=4393373" target="_blank" rel="noopener noreferrer">Information Heterogeneity and the Demand for Healthcare: Evidence from GPs in England</a>, with Zach Brown, Chris Hansman and Jordan Keener
-<br/>
-Reject &amp; Resubmit at <strong>American Economic Review</strong>
-<br/>
-Media: <a href="https://www.forbes.com/sites/imperialinsights/2024/07/19/unequal-access-to-information-is-the-hidden-barrier-to-free-healthcare/" target="_blank" rel="noopener noreferrer">Forbes</a>
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6907880" target="_blank" rel="noopener noreferrer">Information Design in Selection Markets: A Bounding Result</a> <span class="with">with Niklas Häusle, Daniel Quigley, Casey Rothschild and Yanwei Sun</span></div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="abs-bounding_result">Abstract</button></div>
+<div class="more" id="abs-bounding_result">We consider optimal information design in finite-type quasilinear monopoly screening markets. We show that the planner’s many-type problem admits a simple upper bound constructed from two-type markets. When there are sufficiently many of the highest willingness-to-pay types, the bound is attained via segmentation into two-type submarkets, each containing a mass of the highest types and of at most one other type. We apply our results to canonical screening markets with common (e.g., insurance) and private (Mussa-Rosen) values. For insurance, every Pareto optimal segmentation has a striking feature: only one non-zero deductible level is offered and purchased.</div>
+</div>
 
-<p>
-<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5863302" target="_blank" rel="noopener noreferrer">Optimal Privacy with Coarse Labels in Screening Markets</a>, with Niklas Häusle, Daniel Quigley, Casey Rothschild and Yanwei Sun
-</p>
-
-<p>
-<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6907880" target="_blank" rel="noopener noreferrer">Information Design in Selection Markets: A Bounding Result</a>, with Niklas Häusle, Daniel Quigley, Casey Rothschild and Yanwei Sun
-</p>
-
-<p>
-<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7460618" target="_blank" rel="noopener noreferrer">Measuring Consideration: The Attentional Origins of Stochastic Choice</a>, with Collin Raymond, Ian Krajbich, Savitar Sundaresan and Irfan Khan
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7460618" target="_blank" rel="noopener noreferrer">Measuring Consideration: The Attentional Origins of Stochastic Choice</a> <span class="with">with Collin Raymond, Ian Krajbich, Savitar Sundaresan and Irfan Khan</span></div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="abs-measuring_consideration">Abstract</button></div>
+<div class="more" id="abs-measuring_consideration">Randomness in choice can be attributed to many potential mechanisms, including shocks to utility and attention. In a gaze-contingent lottery experiment, we observe attention and choice jointly and provide reduced-form facts that discriminate between these mechanisms. We measure choice reversals and first-order stochastic dominance violations, as well as two margins of attention-extensive (whether an option is seen) and intensive (how long it is examined). Choice 'randomness' is a nearly deterministic function of attention: from the gaze record alone we predict the chosen option in 93% of within-person choice reversals (against a benchmark of 50%), and classify dominated from dominating choices in 95% of repetitions (against a benchmark of 85%). We further show that the extensive margin of attention accounts for well under half of each behavior; behaviors around choice reversals (but not around dominance violations) change at certain gaze thresholds (0.3 seconds, and 0.5 seconds); and attention does not reliably screen out dominated options Moreover, the relationships between attention and both reversals and dominance violations change depending on menu size, but controlling for extensive attention eliminates menu-size effects in reversals while only slightly attenuating them for FOSD violations.</div>
+</div>
 
 <h2>Publications</h2>
 
-<p>
-<a href="https://www.aeaweb.org/articles?id=10.1257/mic.20230164&amp;&amp;from=f" target="_blank" rel="noopener noreferrer">Optimal Contract Regulation in Selection Markets</a>, with John Levy, <strong>American Economic Journal: Microeconomics</strong>, 2024
-<br/>
-<a href="http://dx.doi.org/10.2139/ssrn.4029945" target="_blank" rel="noopener noreferrer">SSRN</a> | <a href="code_2024_AEJMicro.zip" target="_blank" rel="noopener noreferrer">Code</a>
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://www.aeaweb.org/articles?id=10.1257/mic.20230164&amp;&amp;from=f" target="_blank" rel="noopener noreferrer">Optimal Contract Regulation in Selection Markets</a> <span class="with">with John Levy</span></div>
+<div class="p-venue"><em>American Economic Journal: Microeconomics</em>, 2024</div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="abs-aej_2024_contract_regulation">Abstract</button>
+<a href="http://dx.doi.org/10.2139/ssrn.4029945" target="_blank" rel="noopener noreferrer">SSRN</a>
+<a href="code_2024_AEJMicro.zip" target="_blank" rel="noopener noreferrer">Code</a></div>
+<div class="more" id="abs-aej_2024_contract_regulation">We model competitive insurance markets with continuous cost-types. A regulator sets minimum and maximum coverage levels and a fee for nonbuyers. Equilibrium is unique if the type distribution is log-concave. Increasing the nonpurchase fee increases welfare if the density of types is decreasing. The optimal level of the minimum coverage is positive, is below full insurance, and induces some pooling at the minimum coverage contract. The optimal level of the maximum coverage is full insurance, even in an extension that allows for ex post moral hazard. (JEL D82, D86, G22, G28)</div>
+</div>
 
-<p>
-<a href="https://doi.org/10.1177/00222437241256900" target="_blank" rel="noopener noreferrer">Attention Spillovers from News to Ads: Evidence from an Eye-Tracking Experiment</a>, with Tommaso Valletti and Andrey Simonov, <strong>Journal of Marketing Research</strong>, 2024
-<br/>
-Media: <a href="https://faculti.net/attention-recall-and-purchase/" target="_blank" rel="noopener noreferrer">Faculti</a> | <a href="https://cepr.org/voxeu/columns/advertiser-block-lists-threat-media-integrity" target="_blank" rel="noopener noreferrer">Vox EU</a>
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://doi.org/10.1177/00222437241256900" target="_blank" rel="noopener noreferrer">Attention Spillovers from News to Ads: Evidence from an Eye-Tracking Experiment</a> <span class="with">with Tommaso Valletti and Andrey Simonov</span></div>
+<div class="p-venue"><em>Journal of Marketing Research</em>, 2024</div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="abs-jmr_2024_attention_spillovers">Abstract</button>
+<button type="button" class="toggle" aria-expanded="false" aria-controls="media-jmr_2024_attention_spillovers">Media</button></div>
+<div class="more" id="abs-jmr_2024_attention_spillovers">The authors investigate the impact of online news content on the effectiveness of display advertising. In a randomized online experiment, participants read news articles randomly paired with brand advertisements. Leveraging nonintrusive eye-tracking technology, the authors measure individual attention to both articles and ads. The authors then measure ad recall, and participants choose between cash and brand-specific vouchers. Heightened attention to articles results in “spillover” attention to ads on the same page, which, in turn, increases both brand recall and purchase probability. The authors also consider the effect of news content type, differentiating between “hard” and “soft” news. They find that advertising next to hard news is at least as effective as advertising next to soft news. This provides evidence against the blunt implementation of “block lists” for sensitive news topics by advertisers. The authors discuss the implications of attention spillovers for firms contemplating investments in engaging news content within the digital advertising landscape.</div>
+<div class="more" id="media-jmr_2024_attention_spillovers"><a href="https://faculti.net/attention-recall-and-purchase/" target="_blank" rel="noopener noreferrer">Faculti</a><span class="dot">·</span><a href="https://cepr.org/voxeu/columns/advertiser-block-lists-threat-media-integrity" target="_blank" rel="noopener noreferrer">Vox EU</a></div>
+</div>
 
-<p>
-<a href="https://doi.org/10.1162/rest_a_01330" target="_blank" rel="noopener noreferrer">Price Discrimination in Selection Markets</a>, <strong>Review of Economics and Statistics</strong>, 2023
-<br/>
-Shortlisted for SCOR/EGRIE Young Economist Best Paper Award 2020
-<br/>
-<a href="code_2023_REStat.zip" target="_blank" rel="noopener noreferrer">Code</a>
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://doi.org/10.1162/rest_a_01330" target="_blank" rel="noopener noreferrer">Price Discrimination in Selection Markets</a></div>
+<div class="p-venue"><em>Review of Economics and Statistics</em>, 2023<span class="dot">·</span>Shortlisted for SCOR/EGRIE Young Economist Best Paper Award 2020</div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="abs-restat_2023_price_discrimination">Abstract</button>
+<a href="code_2023_REStat.zip" target="_blank" rel="noopener noreferrer">Code</a></div>
+<div class="more" id="abs-restat_2023_price_discrimination">Should insurance prices vary with age? I consider competitive markets for lemons where a signal (e.g., age) partitions consumers (e.g., young and old). I study the continuum of policies from zero price discrimination (zero PD, equal prices) to full PD (no restrictions). Restricting PD can increase welfare if high-cost markets exhibit greater adverse selection, or when the high-cost market “unravels.” I characterize optimal PD and show how it is affected by changes in cost. In a calibration, optimal PD increases welfare by about $30/person-year. I extend the model to arbitrary signal structures, behavioral consumers, a monopolized industry, and multiproduct firms.</div>
+</div>
 
-<p>
-<a href="http://dx.doi.org/10.1111/1756-2171.12418" target="_blank" rel="noopener noreferrer">Should I stay or should I go? Migrating away from an incumbent platform</a>, with Gary Biglaiser and Jacques Cremer, <strong>RAND Journal of Economics</strong>, 2022
-<br/>
-Shortlisted for Best paper in Economics, 2023 Antitrust Writing Awards
-<br/>
-Media: <a href="https://faculti.net/should-i-stay-or-should-i-go-migrating-away-from-an-incumbent-platform/" target="_blank" rel="noopener noreferrer">Faculti</a> | <a href="https://www.promarket.org/2023/02/16/user-hesitancy-increases-online-platforms-incumbency-advantage/" target="_blank" rel="noopener noreferrer">Promarket</a>
-</p>
+<div class="paper">
+<div class="p-title"><a href="http://dx.doi.org/10.1111/1756-2171.12418" target="_blank" rel="noopener noreferrer">Should I stay or should I go? Migrating away from an incumbent platform</a> <span class="with">with Gary Biglaiser and Jacques Cremer</span></div>
+<div class="p-venue"><em>RAND Journal of Economics</em>, 2022<span class="dot">·</span>Shortlisted for Best paper in Economics, 2023 Antitrust Writing Awards</div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="abs-rand_2022_stay_or_go">Abstract</button>
+<button type="button" class="toggle" aria-expanded="false" aria-controls="media-rand_2022_stay_or_go">Media</button></div>
+<div class="more" id="abs-rand_2022_stay_or_go">We study incumbency advantage in markets with positive consumption externalities. Users of an incumbent platform receive stochastic opportunities to migrate to an entrant and can either accept them or wait for a future opportunity. In some circumstances, users have incentives to delay migration until others have migrated. If they all do so, no migration takes place, even when migration would have been Pareto‐superior. We use our framework to identify environments where incumbency advantage is larger. A key result is that having more migration opportunities actually increases incumbency advantage.</div>
+<div class="more" id="media-rand_2022_stay_or_go"><a href="https://faculti.net/should-i-stay-or-should-i-go-migrating-away-from-an-incumbent-platform/" target="_blank" rel="noopener noreferrer">Faculti</a><span class="dot">·</span><a href="https://www.promarket.org/2023/02/16/user-hesitancy-increases-online-platforms-incumbency-advantage/" target="_blank" rel="noopener noreferrer">Promarket</a></div>
+</div>
 
-<p>
-<a href="https://doi.org/10.1016/j.jet.2021.105198" target="_blank" rel="noopener noreferrer">Competitive Equilibrium in Screening Markets with Unbounded Types</a>, with John Levy, <strong>Journal of Economic Theory</strong>, 2021
-<br/>
-Shortlisted for SCOR/EGRIE Young Economist Best Paper Award 2018
-<br/>
-<a href="code_2021_JET.zip" target="_blank" rel="noopener noreferrer">Code</a>
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://doi.org/10.1016/j.jet.2021.105198" target="_blank" rel="noopener noreferrer">Competitive Equilibrium in Screening Markets with Unbounded Types</a> <span class="with">with John Levy</span></div>
+<div class="p-venue"><em>Journal of Economic Theory</em>, 2021<span class="dot">·</span>Shortlisted for SCOR/EGRIE Young Economist Best Paper Award 2018</div>
+<div class="p-links"><a href="code_2021_JET.zip" target="_blank" rel="noopener noreferrer">Code</a></div>
+</div>
 
-<p>
-<a href="https://www.sciencedirect.com/science/article/pii/S0899825620301093" target="_blank" rel="noopener noreferrer">On the Existence of Positive Equilibrium Profits in Competitive Screening Markets</a>, with John Levy, <strong>Games &amp; Economic Behavior</strong>, 2020
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://www.sciencedirect.com/science/article/pii/S0899825620301093" target="_blank" rel="noopener noreferrer">On the Existence of Positive Equilibrium Profits in Competitive Screening Markets</a> <span class="with">with John Levy</span></div>
+<div class="p-venue"><em>Games &amp; Economic Behavior</em>, 2020</div>
+</div>
 
-<p>
-<a href="https://doi.org/10.1016/j.jebo.2020.03.002" target="_blank" rel="noopener noreferrer">Social Media, News Media and the Stock Market</a>, with Peiran Jiao and Ansgar Walther, <strong>Journal of Economic Behavior &amp; Organization</strong>, 2020
-<br/>
-Media: <a href="https://www.barrons.com/articles/social-media-coverage-of-stocks-can-be-misleading-1480137067" target="_blank" rel="noopener noreferrer">Barron's</a> | <a href="https://www.bloomberg.com/news/articles/2016-04-13/twitter-and-the-stock-news-echo-chamber-that-whips-up-volatility" target="_blank" rel="noopener noreferrer">Bloomberg</a> | <a href="https://www.theglobeandmail.com/globe-investor/investment-ideas/social-medias-stale-news-effect-spurs-stock-volatility-study-finds/article29622358/" target="_blank" rel="noopener noreferrer">The Globe and Mail</a> | <a href="https://www.cityam.com/the-twitter-news-merry-go-round-increases-volatility-in-financial-markets-study-says/" target="_blank" rel="noopener noreferrer">City A.M.</a> | <a href="https://www.smh.com.au/business/markets/twitter-and-the-stock-news-echo-chamber-that-whips-up-volatility-20160413-go5n9m.html" target="_blank" rel="noopener noreferrer">Sydney Morning Herald</a>
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://doi.org/10.1016/j.jebo.2020.03.002" target="_blank" rel="noopener noreferrer">Social Media, News Media and the Stock Market</a> <span class="with">with Peiran Jiao and Ansgar Walther</span></div>
+<div class="p-venue"><em>Journal of Economic Behavior &amp; Organization</em>, 2020</div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="media-jebo_2020_social_media">Media</button></div>
+<div class="more" id="media-jebo_2020_social_media"><a href="https://www.barrons.com/articles/social-media-coverage-of-stocks-can-be-misleading-1480137067" target="_blank" rel="noopener noreferrer">Barron's</a><span class="dot">·</span><a href="https://www.bloomberg.com/news/articles/2016-04-13/twitter-and-the-stock-news-echo-chamber-that-whips-up-volatility" target="_blank" rel="noopener noreferrer">Bloomberg</a><span class="dot">·</span><a href="https://www.theglobeandmail.com/globe-investor/investment-ideas/social-medias-stale-news-effect-spurs-stock-volatility-study-finds/article29622358/" target="_blank" rel="noopener noreferrer">The Globe and Mail</a><span class="dot">·</span><a href="https://www.cityam.com/the-twitter-news-merry-go-round-increases-volatility-in-financial-markets-study-says/" target="_blank" rel="noopener noreferrer">City A.M.</a><span class="dot">·</span><a href="https://www.smh.com.au/business/markets/twitter-and-the-stock-news-echo-chamber-that-whips-up-volatility-20160413-go5n9m.html" target="_blank" rel="noopener noreferrer">Sydney Morning Herald</a></div>
+</div>
 
-<p>
-<a href="https://www.sciencedirect.com/science/article/abs/pii/S0167718718300195" target="_blank" rel="noopener noreferrer">A Note on How to Sell a Network Good</a>, <strong>International Journal of Industrial Organization</strong>, 2018
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0167718718300195" target="_blank" rel="noopener noreferrer">A Note on How to Sell a Network Good</a></div>
+<div class="p-venue"><em>International Journal of Industrial Organization</em>, 2018</div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="abs-ijio_2018_network_good">Abstract</button></div>
+<div class="more" id="abs-ijio_2018_network_good">I consider a monopolist in an industry with positive network externalities. The firm can screen heterogeneous consumers by offering multiple products. Screening captures a greater share of consumer surplus but also segregates consumers into multiple products, thereby lowering the total network surplus. Thus, screening is socially inefficient. I show screening is never profit maximizing: the monopolist offers a single product, but at an excessive price. Thus, excessive consumer segregation is unlikely to occur in industries such as online multiplayer games, financial exchanges and messaging software.</div>
+</div>
 
-<p>
-<a href="https://www.aeaweb.org/articles?id=10.1257/mic.20150295" target="_blank" rel="noopener noreferrer">Pricing Institutions and the Welfare Cost of Adverse Selection</a>, with E. Glen Weyl, <strong>American Economic Journal: Microeconomics</strong>, 2017
-<br/>
-<a href="code_2017_AEJ.zip" target="_blank" rel="noopener noreferrer">Code</a>
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://www.aeaweb.org/articles?id=10.1257/mic.20150295" target="_blank" rel="noopener noreferrer">Pricing Institutions and the Welfare Cost of Adverse Selection</a> <span class="with">with E. Glen Weyl</span></div>
+<div class="p-venue"><em>American Economic Journal: Microeconomics</em>, 2017</div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="abs-aej_2017_pricing_institutions">Abstract</button>
+<a href="code_2017_AEJ.zip" target="_blank" rel="noopener noreferrer">Code</a></div>
+<div class="more" id="abs-aej_2017_pricing_institutions">To mitigate adverse selection in insurance markets, individuals are often mandated to buy at least a baseline plan, but may choose to opt into a premium plan. In some markets, such as US health exchanges, each plan is responsible for the full expenses of those who buy it (“total pricing”). In other markets, such as the privately supplied “Medigap” top-ups to traditional government-provided Medicare, premium providers are only responsible for the incremental expenses they top up (“incremental pricing”). For parameter values calibrated to health exchanges, the shift from total to incremental pricing reduces the welfare loss from adverse selection by an order of magnitude. (JEL D82, G22, H51, I13, I18)</div>
+</div>
 
-<p>
-<a href="https://www.aeaweb.org/conference/2017/preliminary/paper/yd8Y9it3" target="_blank" rel="noopener noreferrer">Multidimensional Platform Design</a>, with Alexander White and E. Glen Weyl, <strong>American Economic Review: Papers and Proceedings</strong>, 2017
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://www.aeaweb.org/conference/2017/preliminary/paper/yd8Y9it3" target="_blank" rel="noopener noreferrer">Multidimensional Platform Design</a> <span class="with">with Alexander White and E. Glen Weyl</span></div>
+<div class="p-venue"><em>American Economic Review: Papers and Proceedings</em>, 2017</div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="abs-aerpp_2017_platform_design">Abstract</button></div>
+<div class="more" id="abs-aerpp_2017_platform_design">Successful platforms attract not just many users, but also those of the right kind. 'The right kind of user' is one who can either be directly monetized or who differentially attracts other valuable users. Bonacich centrality on the network of user sorting with direct value of monetization captures this feedback loop and thus characterizes the value of user characteristics. We use this value to determine optimal steady-state platform design and reliable means for platforms to reach such a steady state. We apply these results respectively to explain the dynamic growth strategy of social networks and urban development policies of cities.</div>
+</div>
 
-<p>
-<a href="https://academic.oup.com/qje/article/131/2/1007/2607142" target="_blank" rel="noopener noreferrer">Product Design in Selection Markets</a>, with E. Glen Weyl, <strong>Quarterly Journal of Economics</strong>, 2016
-<br/>
-<a href="code_2016_QJE.zip" target="_blank" rel="noopener noreferrer">Code</a>
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://academic.oup.com/qje/article/131/2/1007/2607142" target="_blank" rel="noopener noreferrer">Product Design in Selection Markets</a> <span class="with">with E. Glen Weyl</span></div>
+<div class="p-venue"><em>Quarterly Journal of Economics</em>, 2016</div>
+<div class="p-links"><button type="button" class="toggle" aria-expanded="false" aria-controls="abs-qje_2016_product_design">Abstract</button>
+<a href="code_2016_QJE.zip" target="_blank" rel="noopener noreferrer">Code</a></div>
+<div class="more" id="abs-qje_2016_product_design">In selection markets, where the cost of serving consumers is heterogeneous and noncontractible, nonprice product features allow a firm to sort profitable from unprofitable consumers. An example of this “sorting by quality” is the use of down payments to dissuade borrowers who are unlikely to repay. We study a model in which consumers have multidimensional types and a firm offers a single product of endogenous quality, as in Spence (1975) . These two ingredients generate a novel sorting incentive in a firm’s first-order condition for quality, which is a simple ratio. The denominator is marginal consumer surplus, a measure of market power. The numerator is the covariance, among marginal consumers, between marginal willingness to pay for quality and cost to the firm. We provide conditions under which this term is signed and contrast the sorting incentives of a profit-maximizer and a social planner. We then use this characterization to quantify the importance of sorting empirically in subprime auto lending, analytically sign its impact in a model of add-on pricing, and calibrate optimal competition policy in health insurance markets.</div>
+</div>
 
 <h2>Non-Refereed Publications</h2>
 
-<p>
-<a href="https://www.competitionpolicyinternational.com/economic-democracy-and-market-power/" target="_blank" rel="noopener noreferrer">Economic Democracy and Market Power</a>, with Zoe Hitzig, Michelle Meagher and Glen Weyl, <strong>CPI Antitrust Chronicle</strong>, 2020
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://www.competitionpolicyinternational.com/economic-democracy-and-market-power/" target="_blank" rel="noopener noreferrer">Economic Democracy and Market Power</a> <span class="with">with Zoe Hitzig, Michelle Meagher and Glen Weyl</span></div>
+<div class="p-venue"><em>CPI Antitrust Chronicle</em>, 2020</div>
+</div>
 
-<p>
-<a href="https://www.competitionpolicyinternational.com/competition-policy-in-selection-markets/" target="_blank" rel="noopener noreferrer">Competition Policy in Selection Markets</a>, with Neale Mahoney and E. Glen Weyl, <strong>CPI Antitrust Chronicle</strong>, 2014
-</p>
+<div class="paper">
+<div class="p-title"><a href="https://www.competitionpolicyinternational.com/competition-policy-in-selection-markets/" target="_blank" rel="noopener noreferrer">Competition Policy in Selection Markets</a> <span class="with">with Neale Mahoney and E. Glen Weyl</span></div>
+<div class="p-venue"><em>CPI Antitrust Chronicle</em>, 2014</div>
+</div>
 
 <h2>Non-Academic Publications</h2>
 
-<p>
-<a href="https://cepr.org/voxeu/columns/why-high-income-patients-go-higher-quality-doctors" target="_blank" rel="noopener noreferrer">Why high-income patients go to higher quality doctors</a>, CEPR Vox EU, 2023
-<br/>
-<a href="https://www.imperial.ac.uk/business-school/ib-knowledge/entrepreneurship-innovation/can-anyone-topple-x-the-platform-formerly-known-twitter/" target="_blank" rel="noopener noreferrer">Can anyone topple X (the platform formerly known as Twitter)?</a>, IB Knowledge, 2023
-<br/>
-<a href="https://www.imperial.ac.uk/business-school/ib-knowledge/strategy-leadership/why-did-google-fail/" target="_blank" rel="noopener noreferrer">Why did Google+ fail?</a>, IB Knowledge, 2022
-</p>
+<div class="list">
+<p><a href="https://cepr.org/voxeu/columns/why-high-income-patients-go-higher-quality-doctors" target="_blank" rel="noopener noreferrer">Why high-income patients go to higher quality doctors</a> <span class="small">CEPR Vox EU, 2023</span></p>
+<p><a href="https://www.imperial.ac.uk/business-school/ib-knowledge/entrepreneurship-innovation/can-anyone-topple-x-the-platform-formerly-known-twitter/" target="_blank" rel="noopener noreferrer">Can anyone topple X (the platform formerly known as Twitter)?</a> <span class="small">IB Knowledge, 2023</span></p>
+<p><a href="https://www.imperial.ac.uk/business-school/ib-knowledge/strategy-leadership/why-did-google-fail/" target="_blank" rel="noopener noreferrer">Why did Google+ fail?</a> <span class="small">IB Knowledge, 2022</span></p>
+</div>
 
-<h2>Teaching</h2>
+<h2 id="teaching">Teaching</h2>
 
-<p>
-Digital Economics (Imperial, MSc ESB) - <a href="https://forms.gle/bZjx2Ah5x1hkhTpbA" target="_blank" rel="noopener noreferrer">Student Feedback</a> <br/>
-Business Economics (Imperial, MSc ESB) - <a href="https://forms.gle/NDGkdQBCqPjGWMGn6" target="_blank" rel="noopener noreferrer">Student Feedback</a> <br/>
-Business Economics (Imperial, BPES) <br/>
-Microeconomic Theory (Imperial, PhD) <br/>
-Quantitative Economics, Economics of Industry, Core Micro (Oxford, undergraduate) <br/>
-<a href="teaching_selection.zip" target="_blank" rel="noopener noreferrer">Selection Markets</a> (Oxford, PhD) <br/>
-<a href="teaching_networks.zip" target="_blank" rel="noopener noreferrer">Network Markets</a> (Oxford, PhD)
-</p>
+<div class="list">
+<p>Digital Economics <span class="small">Imperial, MSc ESB<span class="dot">·</span><a href="https://forms.gle/bZjx2Ah5x1hkhTpbA" target="_blank" rel="noopener noreferrer">Student Feedback</a></span></p>
+<p>Business Economics <span class="small">Imperial, MSc ESB<span class="dot">·</span><a href="https://forms.gle/NDGkdQBCqPjGWMGn6" target="_blank" rel="noopener noreferrer">Student Feedback</a></span></p>
+<p>Business Economics <span class="small">Imperial, BPES</span></p>
+<p>Microeconomic Theory <span class="small">Imperial, PhD</span></p>
+<p>Quantitative Economics, Economics of Industry, Core Micro <span class="small">Oxford, undergraduate</span></p>
+<p><a href="teaching_selection.zip" target="_blank" rel="noopener noreferrer">Selection Markets</a> <span class="small">Oxford, PhD</span></p>
+<p><a href="teaching_networks.zip" target="_blank" rel="noopener noreferrer">Network Markets</a> <span class="small">Oxford, PhD</span></p>
+</div>
+
+<script>
+  // Open and close the "Abstract" and "Media" panels under each paper.
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest(".toggle");
+    if (!button) return;
+    var panel = document.getElementById(button.getAttribute("aria-controls"));
+    var open = panel.classList.toggle("open");
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+</script>
 
 </body>
 </html>

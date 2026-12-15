@@ -162,7 +162,7 @@
           "url": "code_2021_JET.zip"
         }
       ],
-      "abstract": ""
+      "abstract": "Azevedo and Gottlieb [2017] (AG) define a notion of equilibrium that always exists in the Rothschild and Stiglitz [1976] (RS) model of competitive insurance markets, provided costs are bounded. However, equilibrium predictions are fragile: introducing an infinitesimal mass of high-cost individuals discretely increases all prices and reduces coverage for all individuals. We study sensitivity w.r.t cost bounds by considering sequences of economies with increasing upper bounds of cost, and determining whether their equilibria converge. We present sufficient conditions under which AG equilibrium exists when cost is unbounded. For simple insurance markets, we derive a necessary and sufficient condition for existence: surplus from insurance increases faster than linearly with expected cost. This condition is empirically common. If the condition fails, a higher bound on cost results in market unraveling: all prices diverge and, in the limit, an AG equilibrium does not exist. We use these results to show that the equilibrium for an insurance market with an unbounded continuum of types is characterized by a simple differential equation. We also provide examples of non-existence for a (single-product) market for lemons with unbounded cost."
     },
     {
       "id": "geb_2020_equilibrium_profits",
@@ -173,7 +173,7 @@
       ],
       "journal": "Games & Economic Behavior",
       "year": 2020,
-      "abstract": ""
+      "abstract": "Frictionless consumer choices and price competition are often associated with competitive markets and vanishing equilibrium profits. We discuss vanishing profits in competitive screening markets like insurance. We assume symmetric firms which exhibit constant returns to scale. Consumer heterogeneity creates the possibility of adverse selection. Firms can offer multiple contracts in equilibrium and (importantly) in any deviation. Nash equilibrium profits vanish if each consumer has a unique optimizing bundle at equilibrium prices or, more generally, if there exists a linear ordering of contracts that dictates the preferences of firms whenever consumers are indifferent between multiple optimal contracts. Of particular interest, equilibrium profits vanish if, for each agent, indifference curves are steeper than iso-profit curves. The results extend to Miyazaki-Wilson-Spence equilibria. We provide examples of economies where there exists an equilibrium with strictly positive profit and show that these examples are robust (hold for an open set of economies)."
     },
     {
       "id": "jebo_2020_social_media",

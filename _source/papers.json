@@ -1,6 +1,6 @@
 {
   "_about": "The one list of papers. _source/build.py turns it into index.html and into the paper sections of Veiga_CV.tex. Each paper is entered here once. Rules: published papers carry the publisher's title and issue year, working papers carry SSRN's title, co-authors are in alphabetical order. Fields: title, doi (published papers: the title links to https://doi.org/<doi>), url (other papers: where the title links), coauthors, journal, year, status (working papers), award, links (eg SSRN, Code), media, abstract. image and image_note: the picture shown on the paper's card. layout: \"list\" or \"cards\", the look of the published page.",
-  "layout": "list",
+  "layout": "cards",
   "working_papers": [
     {
       "id": "gp_information",
@@ -92,7 +92,7 @@
           "url": "code_2024_AEJMicro.zip"
         }
       ],
-      "abstract": "We model competitive insurance markets with continuous cost-types. A regulator sets minimum and maximum coverage levels and a fee for nonbuyers. Equilibrium is unique if the type distribution is log-concave. Increasing the nonpurchase fee increases welfare if the density of types is decreasing. The optimal level of the minimum coverage is positive, is below full insurance, and induces some pooling at the minimum coverage contract. The optimal level of the maximum coverage is full insurance, even in an extension that allows for ex post moral hazard. (JEL D82, D86, G22, G28)",
+      "abstract": "We model competitive insurance markets with continuous cost-types. A regulator sets minimum and maximum coverage levels and a fee for nonbuyers. Equilibrium is unique if the type distribution is log-concave. Increasing the nonpurchase fee increases welfare if the density of types is decreasing. The optimal level of the minimum coverage is positive, is below full insurance, and induces some pooling at the minimum coverage contract. The optimal level of the maximum coverage is full insurance, even in an extension that allows for ex post moral hazard.",
       "image": "images/aej_2025_contract_regulation.png",
       "image_note": "Figure 1 of the working-paper version"
     },
@@ -254,7 +254,7 @@
           "url": "code_2017_AEJ.zip"
         }
       ],
-      "abstract": "To mitigate adverse selection in insurance markets, individuals are often mandated to buy at least a baseline plan, but may choose to opt into a premium plan. In some markets, such as US health exchanges, each plan is responsible for the full expenses of those who buy it (“total pricing”). In other markets, such as the privately supplied “Medigap” top-ups to traditional government-provided Medicare, premium providers are only responsible for the incremental expenses they top up (“incremental pricing”). For parameter values calibrated to health exchanges, the shift from total to incremental pricing reduces the welfare loss from adverse selection by an order of magnitude. (JEL D82, G22, H51, I13, I18)",
+      "abstract": "To mitigate adverse selection in insurance markets, individuals are often mandated to buy at least a baseline plan, but may choose to opt into a premium plan. In some markets, such as US health exchanges, each plan is responsible for the full expenses of those who buy it (“total pricing”). In other markets, such as the privately supplied “Medigap” top-ups to traditional government-provided Medicare, premium providers are only responsible for the incremental expenses they top up (“incremental pricing”). For parameter values calibrated to health exchanges, the shift from total to incremental pricing reduces the welfare loss from adverse selection by an order of magnitude.",
       "image": "images/aej_2017_pricing_institutions.png",
       "image_note": "Figure 1, panels A and B, of the published article"
     },

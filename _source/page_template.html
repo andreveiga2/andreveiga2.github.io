@@ -15,6 +15,7 @@
     --accent: #1a5276;
     --rule: #e4e6ea;
     --panel: #f5f6f8;
+    --hover: #f1f6fb;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -74,10 +75,11 @@
     margin: 0 0 14px; padding: 14px 16px;
     border: 1px solid var(--rule); border-radius: 10px;
   }
+  .cards .paper { transition: background-color 0.15s, border-color 0.15s; }
+  .cards .paper:hover { background: var(--hover); border-color: #cfd8e3; }
   .cards .paper.has-img { display: grid; grid-template-columns: 176px 1fr; gap: 18px; align-items: start; }
   .p-img { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #fff; }
   .p-img img { display: block; width: 100%; height: auto; max-height: 190px; object-fit: contain; padding: 4px; }
-  .p-img:hover { border-color: var(--accent); }
   .p-title a { color: var(--strong); font-weight: 650; }
   .p-title a:hover { color: var(--accent); text-decoration: none; }
   .with { display: block; color: var(--muted); font-size: 14.5px; }
@@ -135,7 +137,8 @@
   <div>
     <p class="role">Associate Professor of Economics</p>
     <p class="place">Department of Economics and Public Policy, Imperial College Business School</p>
-    <p class="bio">I study the Industrial Organisation of healthcare, insurance and digital markets. I use theory and data to understand how individuals and firms operate in these markets, and how best to regulate them. From 2027, my research will be supported by a European Research Council (ERC) Consolidator Grant.</p>
+    <p class="bio">I study the Industrial Organisation of healthcare, insurance and digital markets. I use theory and data to understand how individuals and firms operate in these markets, and how best to regulate them.</p>
+    <p class="bio">I am delighted to announce that I have been awarded an ERC Consolidator Grant to study labour markets in the public sector, starting in 2027.</p>
     <p class="contact">South Kensington Campus, London SW7 2AZ, UK<span class="dot">·</span>a.veiga@imperial.ac.uk</p>
     <p class="buttons">
       <a href="Veiga_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>

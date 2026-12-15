@@ -132,7 +132,9 @@
           "url": "code_2023_REStat.zip"
         }
       ],
-      "abstract": "Should insurance prices vary with age? I consider competitive markets for lemons where a signal (e.g., age) partitions consumers (e.g., young and old). I study the continuum of policies from zero price discrimination (zero PD, equal prices) to full PD (no restrictions). Restricting PD can increase welfare if high-cost markets exhibit greater adverse selection, or when the high-cost market “unravels.” I characterize optimal PD and show how it is affected by changes in cost. In a calibration, optimal PD increases welfare by about $30/person-year. I extend the model to arbitrary signal structures, behavioral consumers, a monopolized industry, and multiproduct firms."
+      "abstract": "Should insurance prices vary with age? I consider competitive markets for lemons where a signal (e.g., age) partitions consumers (e.g., young and old). I study the continuum of policies from zero price discrimination (zero PD, equal prices) to full PD (no restrictions). Restricting PD can increase welfare if high-cost markets exhibit greater adverse selection, or when the high-cost market “unravels.” I characterize optimal PD and show how it is affected by changes in cost. In a calibration, optimal PD increases welfare by about $30/person-year. I extend the model to arbitrary signal structures, behavioral consumers, a monopolized industry, and multiproduct firms.",
+      "image": "images/restat_2025_price_discrimination.png",
+      "image_note": "Figure 1 of the working-paper version"
     },
     {
       "id": "rand_2022_stay_or_go",

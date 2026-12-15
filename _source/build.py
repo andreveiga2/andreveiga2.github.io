@@ -2,6 +2,11 @@
 """Build the website's page and the CV's paper sections from the one list of papers.
 
 Run from anywhere:   python3 _source/build.py
+To try a look first: python3 _source/build.py --preview cards
+                     (writes preview_cards.html, which is never published)
+
+The published look is the "layout" line of papers.json: "list", or "cards"
+(one card per paper, with its picture from images/ where the list names one).
 
 Reads   _source/papers.json         the list of papers, each entered once
         _source/page_template.html  everything on the page that is not a paper
@@ -68,8 +73,9 @@ def toggle(label, panel_id):
     return '<button type="button" class="toggle" aria-expanded="false" aria-controls="{}">{}</button>'.format(panel_id, label)
 
 
-def paper_html(p):
-    """One paper: title and co-authors, then journal line, then small links and the panels they open."""
+def paper_html(p, layout):
+    """One paper: title and co-authors, then journal line, then small links and the panels they open.
+    In the "cards" layout a paper with a picture shows it on the left."""
     title = '<div class="p-title">{}'.format(link(p["title"], paper_url(p)))
     if p.get("coauthors"):
         title += ' <span class="with">with {}</span>'.format(esc(join_names(p["coauthors"])))
@@ -95,11 +101,16 @@ def paper_html(p):
         parts.append('<div class="p-venue">{}</div>'.format(DOT.join(venue)))
     if small:
         parts.append('<div class="p-links">{}</div>'.format("\n".join(small)))
-    return '<div class="paper">\n' + "\n".join(parts + panels) + "\n</div>"
+    body = "\n".join(parts + panels)
+    if layout == "cards" and p.get("image"):
+        picture = '<a class="p-img" href="{0}"{1}><img src="{0}" alt="{2}" loading="lazy"></a>'.format(
+            html.escape(p["image"], quote=True), NEW_TAB, esc(p.get("image_note", "Figure from the paper")))
+        return '<div class="paper has-img">\n' + picture + '\n<div class="p-body">\n' + body + "\n</div>\n</div>"
+    return '<div class="paper">\n' + body + "\n</div>"
 
 
-def papers_html(papers):
-    return "\n\n".join(paper_html(p) for p in papers)
+def papers_html(papers, layout):
+    return "\n\n".join(paper_html(p, layout) for p in papers)
 
 
 def non_academic_html(items):
@@ -116,12 +127,15 @@ def check_local_files(page):
     return local
 
 
-def build_page(data):
+def build_page(data, layout):
+    if layout not in ("list", "cards"):
+        stop("Nothing written. The layout must be \"list\" or \"cards\", not \"{}\".".format(layout))
     page = (SOURCE / "page_template.html").read_text(encoding="utf-8")
     sections = {
-        "working_papers": papers_html(data["working_papers"]),
-        "publications": papers_html(data["publications"]),
-        "non_refereed": papers_html(data["non_refereed"]),
+        "layout": layout,
+        "working_papers": papers_html(data["working_papers"], layout),
+        "publications": papers_html(data["publications"], layout),
+        "non_refereed": papers_html(data["non_refereed"], layout),
         "non_academic": non_academic_html(data["non_academic"]),
     }
     for name, content in sections.items():
@@ -205,7 +219,14 @@ def main():
             names = p.get("coauthors", [])
             if names != sorted(names, key=lambda n: n.split()[-1]):
                 stop("Nothing written. Co-authors of '{}' are not in alphabetical order.".format(p["title"]))
-    page, local = build_page(data)
+    if "--preview" in sys.argv:
+        layout = sys.argv[sys.argv.index("--preview") + 1]
+        page, local = build_page(data, layout)
+        name = "preview_{}.html".format(layout)
+        (SITE / name).write_text(page, encoding="utf-8")
+        print("{} written, for looking only: git ignores it, so it is never published. {} local files checked.".format(name, len(local)))
+        return
+    page, local = build_page(data, data.get("layout", "list"))
     cv_text = build_cv(data)
     cv_changed = cv_text != (SITE / (CV + ".tex")).read_text(encoding="utf-8")
     pdf = compile_cv(cv_text) if (cv_changed or "--cv" in sys.argv) else None

@@ -85,8 +85,6 @@ def paper_html(p, layout):
         venue.append("<em>{}</em>, {}".format(esc(p["journal"]), p["year"]))
     if p.get("status"):
         venue.append("{} <em>{}</em>".format(esc(p["status"]["text"]), esc(p["status"]["journal"])))
-    if p.get("award"):
-        venue.append(esc(p["award"]))
     small, panels = [], []
     if p.get("abstract"):
         small.append(toggle("Abstract", "abs-" + p["id"]))
@@ -99,6 +97,8 @@ def paper_html(p, layout):
     parts = [title]
     if venue:
         parts.append('<div class="p-venue">{}</div>'.format(DOT.join(venue)))
+    if p.get("award"):
+        parts.append('<div class="p-venue">{}</div>'.format(esc(p["award"])))   # on its own line, under the journal
     if small:
         parts.append('<div class="p-links">{}</div>'.format("\n".join(small)))
     body = "\n".join(parts + panels)

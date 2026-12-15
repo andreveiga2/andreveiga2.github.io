@@ -1,0 +1,8 @@
+# Leftovers from compiling the CV, and Mac system files: never part of the site
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+.DS_Store

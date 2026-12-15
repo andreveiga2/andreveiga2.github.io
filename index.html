@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andre Veiga | Economics | Imperial College Business School</title>
 <style>
   body {
@@ -42,6 +43,32 @@
   p {
     margin: 10px 0 18px 0;
   }
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .intro img {
+    width: 280px;
+    height: auto;
+    flex-shrink: 0;
+  }
+  /* Phones: photo above the text, smaller margins */
+  @media (max-width: 600px) {
+    body {
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .intro {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .intro img {
+      width: 100%;
+      max-width: 280px;
+      align-self: center;
+    }
+  }
 </style>
 </head>
 <body>
@@ -49,8 +76,8 @@
 <h1>Andre Veiga</h1>
 <p class="subtitle">Department of Economics and Public Policy | Imperial College Business School</p>
 
-<div style="display: flex; align-items: center; gap: 20px;">
-  <img src="website_photo.jpg" alt="Andre Veiga" style="width: 280px; height: auto; flex-shrink: 0;">
+<div class="intro">
+  <img src="website_photo.jpg" alt="Andre Veiga">
 
   <div>
     <strong>Associate Professor of Economics</strong> <br/>

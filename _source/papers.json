@@ -24,7 +24,7 @@
       ],
       "abstract": "Do different patient choices reflect what they value or what they know? We study this question using variation created by rounded star ratings for GP practices, which changes the information about providers that patients can publicly observe. Differences in the demand response to these ratings indicate that some groups—notably high-income patients—are better informed about provider quality. We develop an empirical demand model that allows both information and preferences to vary across patients and find that heterogeneity in choice overwhelmingly reflects differences in information. Standard full-information demand models underestimate the gains from improving providers by more than 50%, and fail to capture the incidence of those gains. Low-income and other low-information groups benefit substantially from such improvements even when their observed demand for highly-rated GPs is weak.",
       "image": "images/gp_information.png",
-      "image_note": "Figure 4 of the working paper"
+      "image_note": "Figure 6, low-income panel, of the working paper"
     },
     {
       "id": "optimal_privacy",
@@ -39,7 +39,7 @@
       ],
       "abstract": "We study the implications of fundamental information frictions for optimal information design in settings with screening. We introduce a regulator who observes imperfect information about a buyer's private valuation for quality based on a group-level characteristic, and can commit to provide a (possibly garbled) signal of these characteristics to a monopoly seller. In a setting with binary types and groups, we fully characterize optimal signals and derive their welfare properties. In contrast to much of the recent literature studying information design in markets, we find that aggregate surplus is often not maximized at full information; partial disclosure is optimal when group-level statistics suffer from sufficiently large Type I errors. In this way, our results provide a robust rationale for privacy protection that applies even when consumers and producers are treated symmetrically. Our main analysis focuses on information design in the classic setting of Mussa and Rosen (1978), but we show that the same economics apply in a broad array of classic information economics settings and to settings with many types. Our results can be interpreted through the lens of restrictions imposed on the observables on which monopolists may discriminate to aid their screening.",
       "image": "images/optimal_privacy.png",
-      "image_note": "Figure 1 of the working paper"
+      "image_note": "Figure 2 of the working paper"
     },
     {
       "id": "bounding_result",
@@ -177,7 +177,7 @@
       ],
       "abstract": "Azevedo and Gottlieb [2017] (AG) define a notion of equilibrium that always exists in the Rothschild and Stiglitz [1976] (RS) model of competitive insurance markets, provided costs are bounded. However, equilibrium predictions are fragile: introducing an infinitesimal mass of high-cost individuals discretely increases all prices and reduces coverage for all individuals. We study sensitivity w.r.t cost bounds by considering sequences of economies with increasing upper bounds of cost, and determining whether their equilibria converge. We present sufficient conditions under which AG equilibrium exists when cost is unbounded. For simple insurance markets, we derive a necessary and sufficient condition for existence: surplus from insurance increases faster than linearly with expected cost. This condition is empirically common. If the condition fails, a higher bound on cost results in market unraveling: all prices diverge and, in the limit, an AG equilibrium does not exist. We use these results to show that the equilibrium for an insurance market with an unbounded continuum of types is characterized by a simple differential equation. We also provide examples of non-existence for a (single-product) market for lemons with unbounded cost.",
       "image": "images/jet_2021_unbounded_cost.png",
-      "image_note": "Figure 4 of the published article"
+      "image_note": "Figure 2, left panel, of the published article"
     },
     {
       "id": "geb_2020_equilibrium_profits",

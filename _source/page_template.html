@@ -68,17 +68,14 @@
   h2 { margin: 46px 0 18px; font-size: 20px; font-weight: 650; color: var(--strong); letter-spacing: -0.01em; }
   h2::after { content: ""; display: block; width: 34px; height: 3px; margin-top: 9px; background: var(--accent); border-radius: 2px; }
 
-  /* One paper */
-  .paper { margin: 0 0 17px; }
-
-  /* The "cards" layout: one card per paper, with a picture where the list has one */
-  .cards .paper {
+  /* One card per paper, with a picture where the list has one */
+  .paper {
     margin: 0 0 14px; padding: 14px 16px;
     border: 1px solid var(--rule); border-radius: 10px;
+    transition: background-color 0.15s, border-color 0.15s;
   }
-  .cards .paper { transition: background-color 0.15s, border-color 0.15s; }
-  .cards .paper:hover { background: var(--hover); border-color: #cfd8e3; }
-  .cards .paper.has-img { display: grid; grid-template-columns: 176px 1fr; gap: 18px; align-items: center; }
+  .paper:hover { background: var(--hover); border-color: #cfd8e3; }
+  .paper.has-img { display: grid; grid-template-columns: 176px 1fr; gap: 18px; align-items: center; }
   .p-img { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #fff; }
   .p-img img { display: block; width: 100%; height: auto; max-height: 190px; object-fit: contain; padding: 4px; }
   .p-title a { color: var(--strong); font-weight: 650; }
@@ -117,12 +114,12 @@
     .intro { flex-direction: column; align-items: flex-start; gap: 16px; }
     .intro img { width: 124px; height: 124px; }
     h2 { margin-top: 38px; }
-    .cards .paper.has-img { grid-template-columns: 1fr; gap: 12px; }
+    .paper.has-img { grid-template-columns: 1fr; gap: 12px; }
     .p-img { max-width: 260px; }
   }
 </style>
 </head>
-<body class="{{layout}}">
+<body>
 
 <header class="top">
   <h1>Andre Veiga</h1>
@@ -138,7 +135,7 @@
   <div>
     <p class="role">Associate Professor of Economics</p>
     <p class="place">Department of Economics and Public Policy, Imperial College Business School</p>
-    <p class="bio">I study the Industrial Organisation of healthcare, insurance, labour and digital markets. I use theory and data to understand how individuals and firms operate in these markets, and how best to regulate them.</p>
+    <p class="bio">I use tools from Industrial Organisation to study a variety of markets, with a special focus on healthcare.</p>
     <p class="bio">I have been awarded an <strong>ERC Consolidator Grant</strong> to study labour markets in the public sector, starting in 2027.</p>
     <p class="contact">South Kensington Campus, London SW7 2AZ, UK<span class="dot">·</span>a.veiga@imperial.ac.uk</p>
     <p class="buttons">

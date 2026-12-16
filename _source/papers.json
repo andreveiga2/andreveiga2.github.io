@@ -1,6 +1,5 @@
 {
-  "_about": "The one list of papers. _source/build.py turns it into index.html and into the paper sections of Veiga_CV.tex. Each paper is entered here once. Rules: published papers carry the publisher's title and issue year, working papers carry SSRN's title, co-authors are in alphabetical order. Fields: title, doi (published papers: the title links to https://doi.org/<doi>), url (other papers: where the title links), coauthors, journal, year, status (working papers), award, links (eg SSRN, Code), media, abstract. image and image_note: the picture shown on the paper's card. layout: \"list\" or \"cards\", the look of the published page.",
-  "layout": "cards",
+  "_about": "The one list of papers. _source/build.py turns it into index.html and into the paper sections of Veiga_CV.tex. Each paper is entered here once. Rules: published papers carry the publisher's title and issue year, working papers carry SSRN's title, co-authors are in alphabetical order. Fields: title, doi (published papers: the title links to https://doi.org/<doi>), url (other papers: where the title links), coauthors, journal, year, status (working papers), award, links (eg SSRN, Code), media, abstract. image and image_note: the picture shown on the paper's card.",
   "working_papers": [
     {
       "id": "gp_information",
